@@ -1,5 +1,7 @@
 # Config-Driven Data Quality Gates
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/iamadi12/config-driven-dq-gates)
+
 A small Python framework that **blocks bad data before it reaches a curated table**.
 Rules live in YAML, every rule is `critical` (blocks the write) or `warning` (reported only),
 and the upsert into the target happens **all-or-nothing**, only when every critical check passes.
@@ -12,6 +14,16 @@ shown here with pandas so it runs anywhere in seconds.
                                                      │
                                                      └──no───► target unchanged + failure report
 ```
+
+
+## Run it in your browser (nothing to install)
+Click **Open in GitHub Codespaces** above (or **Code → Codespaces → Create codespace**).
+Dependencies install automatically; then run in the terminal:
+```bash
+python dq_gates.py
+pytest -q
+```
+When you're done, delete the codespace from github.com/codespaces to free your free-tier hours.
 
 ## Features
 - **Declarative rules** – `not_null`, `unique` (composite keys), `in_range`, `accepted_values`, `min_row_count`
